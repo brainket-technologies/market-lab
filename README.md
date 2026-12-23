@@ -1,3 +1,12 @@
+---
+title: Market Lab
+emoji: 📈
+colorFrom: green
+colorTo: blue
+sdk: docker
+app_port: 7860
+---
+
 # Market Lab: an NSE market dashboard you run on your own computer
 
 A free, open-source dashboard for the Indian stock market. It runs on **your** computer, fetches **public**

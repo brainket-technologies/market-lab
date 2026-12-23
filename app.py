@@ -30,7 +30,8 @@ from lab.strategies import STRATEGIES
 from lab import prices as AN
 
 ROOT = Path(__file__).resolve().parent
-PORT = int(os.environ.get("MARKETLAB_PORT", "8810"))
+PORT = int(os.environ.get("MARKETLAB_PORT") or os.environ.get("PORT") or "8810")
+HOST = os.environ.get("MARKETLAB_HOST", "127.0.0.1")
 _C = {}
 
 
@@ -594,7 +595,7 @@ def boot():
 
 if __name__ == "__main__":
     boot()
-    print(f"Market LAB: http://localhost:{PORT}", flush=True)
+    print(f"Market LAB: http://{HOST}:{PORT}", flush=True)
     class Server(ThreadingHTTPServer):
         daemon_threads = True
 
@@ -603,4 +604,4 @@ if __name__ == "__main__":
             if isinstance(sys.exc_info()[1], (ConnectionError, TimeoutError)):
                 return                      # a browser tab closed or reloaded: nothing to report
             super().handle_error(request, client_address)
-    Server(("127.0.0.1", PORT), Handler).serve_forever()
+    Server((HOST, PORT), Handler).serve_forever()
