@@ -21,6 +21,7 @@ CAND = {"strat": "VCP tightening break", "exit": "rr3_40", "k": 10,
                   "Stop: under the 10-day low (−0.3 ATR); target 3 × risk; exit after 40 trading days at the latest",
                   "Up to 10 positions of 10% each; when several trigger, take the strongest vs Nifty (63-day relative strength) first"]}
 OUT = M.DATA / "swing_summary.json"
+LIVE_OUT = M.DATA / "swing_live_state.json"
 STATE = {"live": None, "t": 0}
 EXIT_NAMES = {"trail3": "3-ATR trailing stop", "ema20": "close under 20 EMA", "rr2_20": "2R or 20 days", "rr3_40": "3R or 40 days",
               "time5": "5 days", "time10": "10 days", "mr5": "close above 5 SMA"}
@@ -221,6 +222,11 @@ def summary():
             OUT.write_text(json.dumps({k: v for k, v in s.items() if k not in ("live", "list", "exits")}, default=float))
         except Exception:
             pass
+    if STATE["live"] is None and LIVE_OUT.exists():
+        try:
+            STATE["live"] = json.loads(LIVE_OUT.read_text())
+        except Exception:
+            pass
     s["live"] = STATE["live"]
     s["list"] = list(S.STRATS)
     s["exits"] = EXIT_NAMES
@@ -231,6 +237,9 @@ def run(log=print):
     last = None
     while True:
         try:
+            if not any((B.ROOT / "1d").glob("*.pkl")):
+                time.sleep(300)
+                continue
             now = M.now_ist()
             key = (now.date(), now.hour >= 16)
             if STATE["live"] is None or (key != last and now.hour >= 16):

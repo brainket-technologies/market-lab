@@ -3,7 +3,10 @@
 __pycache__
 *.pyc
 .DS_Store
-data
+data/*
+!data/swing_summary.json
+!data/swing_live_state.json
+!data/classification.json
 docs
 settings.json
 secrets.json

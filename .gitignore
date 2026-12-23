@@ -1,6 +1,9 @@
 .venv/
 __pycache__/
-data/
+data/*
+!data/swing_summary.json
+!data/swing_live_state.json
+!data/classification.json
 *.pyc
 .DS_Store
 # your own API keys never leave your computer
